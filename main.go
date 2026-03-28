@@ -5,6 +5,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 )
 
 // webhook HandleFunc to read the request body and then print out the contents
@@ -23,10 +24,15 @@ func webhook(w http.ResponseWriter, req *http.Request) {
 }
 
 func main() {
+	// get port from env or default to 8088
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8088"
+	}
 	// handle the HTTP call under "/webhook"
-	log.Println("Starting server on :8088")
+	log.Printf("Starting server on :%s", port)
 	http.HandleFunc("/webhook", webhook)
 
 	// start an HTTP server with the before defined function to handle the endpoint under "http://localhost:8090"
-	http.ListenAndServe(":8088", nil)
+	http.ListenAndServe(":"+port, nil)
 }
