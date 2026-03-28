@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-webhook-local
+    ports:
+      - "8088:8088"
+    environment:
+      - PORT=8088
